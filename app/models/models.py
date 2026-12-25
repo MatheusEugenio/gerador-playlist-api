@@ -39,11 +39,11 @@ class User(Base):
     )
 
     name: Mapped[str] = mapped_column(
-        String(255)
+        String(100)
     )
 
     email: Mapped[str] = mapped_column(
-        String(320), unique=True
+        String(100), unique=True
     )
 
     created_at: Mapped[datetime] = mapped_column(
@@ -170,7 +170,7 @@ class Playlist(Base):
     )
 
     title: Mapped[str] = mapped_column(
-        String(255)
+        Text
     )
 
     youtube_playlist_id: Mapped[str | None] = mapped_column(
@@ -233,7 +233,7 @@ class PlaylistItem(Base):
     )
 
     channel_name: Mapped[str] = mapped_column(
-        String(255)
+        Text
     )
 
     position: Mapped[int]
