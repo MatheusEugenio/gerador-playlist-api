@@ -1,5 +1,6 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from sqlalchemy.orm import sessionmaker
+from app.models.models import Base
 
 from app.core.config import get_settings
 
@@ -9,9 +10,6 @@ SessionLocal = sessionmaker(
     bind=engine,
     autoflush=False,
 )
-
-class Base(DeclarativeBase):
-    pass
 
 def create_tables():
     Base.metadata.create_all(bind=engine)
