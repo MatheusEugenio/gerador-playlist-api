@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    DB_URI: str
+    DB_URL: str
     DB_NAME: str
 
     ENVIRONMENT: str
