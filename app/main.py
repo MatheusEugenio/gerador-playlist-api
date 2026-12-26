@@ -1,7 +1,6 @@
-from http import HTTPStatus
-
 from fastapi import FastAPI
 
+from app.api.v1.endpoints import health
 
 app = FastAPI(
     title="Playlist Generator Api",
@@ -9,7 +8,4 @@ app = FastAPI(
     version="1.0",
 )
 
-@app.get("/health")
-def health():
-    print("Aplicação iniciada com sucesso!")
-    return {"status": HTTPStatus.OK.value}
+app.include_router(health.router)
