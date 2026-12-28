@@ -1,6 +1,7 @@
+from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class CommandRequest(BaseModel):
@@ -13,12 +14,17 @@ class InterpretedCommand(BaseModel):
     mood: str
 
 class UserRequest(BaseModel):
-    name: str
-    email: str
+    name: str = Field(max_length=100, min_length=3)
+    email: str = Field(max_length=100, min_length=3)
+
+class UserResponse(BaseModel):
+    name: str = Field(max_length=100, min_length=3)
+    email: str = Field(max_length=100, min_length=3)
+    created_at: datetime
 
 class PlaylistRequestCreate(BaseModel):
     user_id: str
-    input_type: str
+    input_type: str = Field(max_length=100, min_length=3)
     original_text: str
     interpreted_text: str
     preview_items: list[VideoPreview]
