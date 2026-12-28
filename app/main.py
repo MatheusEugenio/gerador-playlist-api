@@ -10,5 +10,3 @@ app = FastAPI(
 )
 
 app.include_router(health.router)
-
-create_tables()
