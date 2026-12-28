@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.v1.endpoints import health
-from app.db.session import create_tables
+
 
 app = FastAPI(
     title="Playlist Generator Api",
