@@ -10,7 +10,7 @@ from alembic import context
 # access to the values within the .ini file in use.
 config = context.config
 
-from core.config import get_settings
+from app.core.config import get_settings
 database_url = get_settings().DB_URL
 config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
