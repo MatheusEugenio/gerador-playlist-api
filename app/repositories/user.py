@@ -48,14 +48,13 @@ def create_user(new_user: UserRequest, session: Session):
     try:
         session.add(user)
         session.commit()
+        session.refresh(user)
     except Exception:
         session.rollback()
         raise HTTPException(
             detail="Erro ao gravar o usuario no banco",
             status_code=HTTPStatus.INTERNAL_SERVER_ERROR.value,
         )
-    finally:
-        session.refresh(user)
 
     return user
 
