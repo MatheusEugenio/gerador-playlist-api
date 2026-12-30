@@ -4,6 +4,25 @@ API em desenvolvimento para transformar solicitações de músicas em playlists,
 
 O projeto está sendo construído com foco em uma API REST que pode atender aplicações web, mobile ou outras interfaces que precisem oferecer esse fluxo de criação de playlists.
 
+## Navegação
+
+- [Visão geral](#visão-geral)
+- [Como executar](#como-executar)
+  - [Pré-requisitos](#1-pré-requisitos)
+  - [Baixar o projeto](#2-baixar-o-projeto)
+  - [Criar e ativar o ambiente virtual](#3-criar-e-ativar-o-ambiente-virtual)
+  - [Instalar as dependências](#4-instalar-as-dependências)
+  - [Configurar as variáveis de ambiente](#5-configurar-as-variáveis-de-ambiente)
+  - [Aplicar as migrações](#6-aplicar-as-migrações)
+  - [Iniciar a API](#7-iniciar-a-api)
+- [Como utilizar](#como-utilizar)
+  - [Exemplo: cadastrar usuário](#exemplo-cadastrar-usuário)
+- [Rotas e operações](#rotas-e-operações)
+  - [Regras observadas](#regras-observadas)
+- [Tecnologias e recursos](#tecnologias-e-recursos)
+- [Limitações e estado do desenvolvimento](#limitações-e-estado-do-desenvolvimento)
+- [Estrutura do projeto](#estrutura-do-projeto)
+
 ## Visão geral
 
 | O que resolve | Como executar | Tecnologias |
