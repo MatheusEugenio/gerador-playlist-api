@@ -28,7 +28,6 @@ class UserUpdateRequest(BaseModel):
 class UserResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    id: UUID
     name: str = Field(max_length=100, min_length=3)
     email: str = Field(max_length=100, min_length=3)
     created_at: datetime
