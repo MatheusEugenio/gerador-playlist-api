@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
-from app.api.v1.endpoints import health
+from app.api.v1.endpoints import users
+from app.api.v1.endpoints import healths
 
 
 app = FastAPI(
@@ -9,4 +10,5 @@ app = FastAPI(
     version="1.0",
 )
 
-app.include_router(health.router)
+app.include_router(healths.router)
+app.include_router(users.router)

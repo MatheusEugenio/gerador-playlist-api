@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_session
 
-router = APIRouter(prefix="/health", tags=["health"])
+router = APIRouter(prefix="/healths", tags=["health"])
 
 @router.get("/")
 def health_check(session: Session = Depends(get_session)):

@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 
 class CommandRequest(BaseModel):
@@ -18,6 +18,8 @@ class UserRequest(BaseModel):
     email: str = Field(max_length=100, min_length=3)
 
 class UserResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     name: str = Field(max_length=100, min_length=3)
     email: str = Field(max_length=100, min_length=3)
     created_at: datetime
@@ -31,6 +33,8 @@ class PlaylistRequestCreate(BaseModel):
     status: str
 
 class PlaylistResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     title: str
     youtube_url: str | None = None
     status: str
