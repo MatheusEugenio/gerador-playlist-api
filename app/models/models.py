@@ -3,6 +3,7 @@ from enum import Enum
 from uuid import UUID, uuid4
 
 from sqlalchemy import DateTime, Enum as SQLAlchemyEnum, ForeignKey, JSON, String, Text, UniqueConstraint, func
+from sqlalchemy.dialects.postgresql import TIMESTAMP
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -47,8 +48,8 @@ class User(Base):
     )
 
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=func.now()
+        TIMESTAMP(timezone=False, precision=0),
+        server_default=func.date_trunc("second", func.now())
     )
 
     oauth_accounts: Mapped[list["OAuthAccount"]] = relationship(
@@ -86,8 +87,8 @@ class OAuthAccount(Base):
     )
 
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=func.now()
+        TIMESTAMP(timezone=False, precision=0),
+        server_default=func.date_trunc("second", func.now())
     )
 
     updated_at: Mapped[datetime] = mapped_column(
@@ -137,8 +138,8 @@ class PlaylistRequest(Base):
     )
 
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=func.now()
+        TIMESTAMP(timezone=False, precision=0),
+        server_default=func.date_trunc("second", func.now())
     )
 
     updated_at: Mapped[datetime] = mapped_column(
@@ -195,8 +196,8 @@ class Playlist(Base):
     )
 
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=func.now()
+        TIMESTAMP(timezone=False, precision=0),
+        server_default=func.date_trunc("second", func.now())
     )
 
     request: Mapped["PlaylistRequest"] = relationship(
@@ -247,8 +248,8 @@ class PlaylistItem(Base):
     )
 
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=func.now()
+        TIMESTAMP(timezone=False, precision=0),
+        server_default=func.date_trunc("second", func.now())
     )
 
     playlist: Mapped["Playlist"] = relationship(
