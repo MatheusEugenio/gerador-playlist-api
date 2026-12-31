@@ -48,12 +48,6 @@ def create_user(new_user: UserRequest, session: Session) -> User:
         session.add(user)
         session.commit()
         session.refresh(user)
-    except IntegrityError as exc:
-        session.rollback()
-        raise HTTPException(
-            status_code=HTTPStatus.CONFLICT.value,
-            detail="Email já cadastrado",
-        ) from exc
     except SQLAlchemyError as exc:
         session.rollback()
         raise HTTPException(
@@ -83,13 +77,13 @@ def update_user(
         )
 
     for field, value in update_data.items():
+        value = value.strip()
         if value is None:
             raise HTTPException(
                 status_code=HTTPStatus.BAD_REQUEST.value,
                 detail=f"O campo {field} não pode ser nulo",
             )
 
-        value = value.strip()
         if not value or value == "string":
             raise HTTPException(
                 status_code=HTTPStatus.BAD_REQUEST.value,
@@ -101,7 +95,7 @@ def update_user(
         email_exists = session.scalar(
             select(User.id).where(
                 User.email == update_data["email"],
-                User.id != user_id,
+                User.id != user_id, 
             )
         )
         if email_exists:
