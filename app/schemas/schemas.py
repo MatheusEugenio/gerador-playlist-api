@@ -1,11 +1,12 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class CommandRequest(BaseModel):
     text: str
+
 
 class InterpretedCommand(BaseModel):
     artist: list[str]
@@ -13,9 +14,16 @@ class InterpretedCommand(BaseModel):
     qtd: int
     mood: str
 
+
 class UserRequest(BaseModel):
     name: str = Field(max_length=100, min_length=3)
     email: str = Field(max_length=100, min_length=3)
+
+
+class UserUpdateRequest(BaseModel):
+    name: str | None = Field(default=None, max_length=100, min_length=3)
+    email: str | None = Field(default=None, max_length=100, min_length=3)
+
 
 class UserResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -23,6 +31,14 @@ class UserResponse(BaseModel):
     name: str = Field(max_length=100, min_length=3)
     email: str = Field(max_length=100, min_length=3)
     created_at: datetime
+
+
+class VideoPreview(BaseModel):
+    video_id: str
+    title: str
+    channel: str
+    url: str
+
 
 class PlaylistRequestCreate(BaseModel):
     user_id: str
@@ -32,6 +48,7 @@ class PlaylistRequestCreate(BaseModel):
     preview_items: list[VideoPreview]
     status: str
 
+
 class PlaylistResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -40,17 +57,13 @@ class PlaylistResponse(BaseModel):
     status: str
     privacy: str
 
-class VideoPreview(BaseModel):
-    video_id: str
-    title: str
-    channel: str
-    url: str
 
 class PlaylistPreviewResponse(BaseModel):
     request_id: UUID
     status: str
     interpreted_request: InterpretedCommand
     videos: list[VideoPreview]
+
 
 class PlaylistConfirmRequest(BaseModel):
     title: str
