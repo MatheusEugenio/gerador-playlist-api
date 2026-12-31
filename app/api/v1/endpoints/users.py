@@ -21,7 +21,7 @@ router = APIRouter(
 )
 
 
-@router.get("", response_model=list[UserResponse], status_code=HTTPStatus.OK)
+@router.get("/", response_model=list[UserResponse], status_code=HTTPStatus.OK)
 def get_users(session: Session = Depends(get_session)):
     return list_users(session)
 
@@ -48,3 +48,8 @@ def patch_user(
 @router.delete("/{user_id}", status_code=HTTPStatus.NO_CONTENT)
 def remove_user(user_id: UUID, session: Session = Depends(get_session)):
     delete_user(user_id, session)
+    return {
+        "message": "Sucesso ao excluir",
+        "user_id": user_id,
+        "status": HTTPStatus.OK.value,
+    }

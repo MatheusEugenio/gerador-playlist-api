@@ -8,9 +8,10 @@ from sqlalchemy.orm import Session
 
 from app.models.models import OAuthAccount, PlaylistRequest, User
 from app.schemas.schemas import UserRequest, UserUpdateRequest
+from app.models.models import User
 
 
-def get_user(user_id: UUID, session: Session) -> User:
+def get_user(user_id: UUID, session: Session):
     user = session.scalar(select(User).where(User.id == user_id))
 
     if user is None:
@@ -58,8 +59,8 @@ def create_user(new_user: UserRequest, session: Session) -> User:
     return user
 
 
-def list_users(session: Session) -> list[User]:
-    return session.scalars(select(User)).all()
+def list_users(session: Session):
+    return list(session.scalars(select(User)).all())
 
 
 def update_user(
@@ -110,12 +111,6 @@ def update_user(
     try:
         session.commit()
         session.refresh(user)
-    except IntegrityError as exc:
-        session.rollback()
-        raise HTTPException(
-            status_code=HTTPStatus.CONFLICT.value,
-            detail="Email já cadastrado",
-        ) from exc
     except SQLAlchemyError as exc:
         session.rollback()
         raise HTTPException(
